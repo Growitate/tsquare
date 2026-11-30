@@ -87,16 +87,30 @@ export function ContactSection() {
 
       // Open synchronously inside submit handler so popup blockers allow it
       const popup = window.open(whatsappUrl, '_blank');
+      let navigated = Boolean(popup);
       if (popup) {
         popup.opener = null;
+      } else {
+        // Fallback: navigate directly if browser blocked opening a new tab
+        try {
+          if (window.self === window.top) {
+            window.location.assign(whatsappUrl);
+            navigated = true;
+          } else if (window.top) {
+            window.top.location.assign(whatsappUrl);
+            navigated = true;
+          }
+        } catch {
+          // Cross-origin iframe blocked top navigation; rely on the inline WhatsApp button below
+        }
       }
 
       setSubmitted(true);
       toast({
-        title: popup ? 'Opening WhatsApp...' : 'Enquiry ready for WhatsApp',
-        description: popup
+        title: navigated ? 'Opening WhatsApp...' : 'Enquiry ready for WhatsApp',
+        description: navigated
           ? 'Please tap Send in WhatsApp to deliver your brief to our studio.'
-          : 'Automatic tab was blocked by your browser. Click "Open in WhatsApp" below to send.',
+          : 'Automatic redirect was blocked by your browser. Click "Open in WhatsApp" below to send.',
       });
 
       setFormData(INITIAL_FORM_DATA);
