@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Instagram, Facebook, Linkedin, ArrowUpRight } from 'lucide-react';
 import { LegalModal } from './LegalModal';
+import { CONTACT_INFO } from '../data/tsquareData';
 
 export function Footer() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -62,12 +63,12 @@ export function Footer() {
                 tsquarearchitectss@gmail.com
               </a>
               <a
-                href="https://www.tsquarearchitects.in"
+                href={`https://${CONTACT_INFO.website}`}
                 target="_blank"
                 rel="noreferrer"
                 className="block hover:text-foreground transition-colors"
               >
-                www.tsquarearchitects.in
+                {CONTACT_INFO.website}
               </a>
               <div className="pt-2 space-y-1">
                 <a

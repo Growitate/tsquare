@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Printer, Share2, ArrowRight, Clock, Tag, BookOpen, Check } from 'lucide-react';
 import { useToast } from './Toast';
+import { CONTACT_INFO } from '../data/tsquareData';
 
 // Helper to render markdown content into rich HTML elements & tables
 function renderArticleContent(rawText) {
@@ -319,7 +320,7 @@ export function JournalModal({ article, onClose, onConsultation }) {
             <div className="hidden print:block pt-8 mt-12 border-t border-neutral-300 text-xs text-neutral-600">
               <div className="flex justify-between items-center">
                 <p>&copy; {new Date().getFullYear()} T Square Architects. All rights reserved. Prepared for client consultation.</p>
-                <p>www.tsquare.co.in &bull; Mumbai, Maharashtra</p>
+                <p>{CONTACT_INFO.website} &bull; Mumbai, Maharashtra</p>
               </div>
             </div>
 

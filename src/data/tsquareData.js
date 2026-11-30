@@ -76,7 +76,7 @@ export const CONTACT_INFO = {
   phoneGaurav: "+91 75883 50128",
   phoneAjay: "+91 83558 19809",
   whatsappNumber: "917588350128",
-  website: "www.tsquarearchitects.in",
+  website: "www.tsquarearchitects.co.in",
   instagram: "tsquare_architects_",
   location: "Mumbai, Maharashtra, India"
 };
