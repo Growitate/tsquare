@@ -1,17 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
-import { ConciergeChatbot } from './components/ConciergeChatbot';
 import { ToastProvider } from './components/Toast';
 import { SmoothScrollProvider } from './components/SmoothScroll';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SectionTicker } from './components/SectionTicker';
 import { HomePage } from './pages/HomePage';
-import { JournalPage } from './pages/JournalPage';
-import { AdminLeadsPage } from './pages/AdminLeadsPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const ConciergeChatbot = lazy(() => import('./components/ConciergeChatbot').then((m) => ({ default: m.ConciergeChatbot })));
+const JournalPage = lazy(() => import('./pages/JournalPage').then((m) => ({ default: m.JournalPage })));
+const AdminLeadsPage = lazy(() => import('./pages/AdminLeadsPage').then((m) => ({ default: m.AdminLeadsPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -36,10 +37,14 @@ function Layout({ children, showTicker = false }) {
       <Navbar />
       {showTicker && <SectionTicker />}
       <div className="flex-1">
-        {children}
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          {children}
+        </Suspense>
       </div>
-      <Footer />
-      <ConciergeChatbot />
+      <Suspense fallback={null}>
+        <Footer />
+        <ConciergeChatbot />
+      </Suspense>
     </div>
   );
 }

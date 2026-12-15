@@ -142,6 +142,8 @@ export function StudioSection() {
                       <img
                         src={FOUNDER_DATA.image}
                         alt="Ar. Gaurav Baisane — Architect & Founder at T Square Architects, Mumbai"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -201,6 +203,8 @@ export function StudioSection() {
                       <img
                         src={PRINCIPAL_ARCHITECT.image}
                         alt={`${PRINCIPAL_ARCHITECT.name} — ${PRINCIPAL_ARCHITECT.role} at T Square Architects`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -284,6 +288,8 @@ export function StudioSection() {
                       <img
                         src={client.logo}
                         alt={`${client.name} logo - T Square Architects Client`}
+                        loading="lazy"
+                        decoding="async"
                         className={`w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
                           client.name === "Tata Housing" ? "max-h-20 max-w-[70%] rounded-sm shadow-sm" : "max-h-16 max-w-[82%]"
                         }`}

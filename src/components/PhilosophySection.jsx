@@ -1,20 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MotionReveal } from './MotionReveal';
 import { PHILOSOPHY_PILLARS } from '../data/tsquareData';
 
 export function PhilosophySection() {
   const [activePillarIndex, setActivePillarIndex] = useState(0);
-
-  useEffect(() => {
-    PHILOSOPHY_PILLARS.forEach((p) => {
-      if (p.image) {
-        const img = new Image();
-        img.src = p.image;
-      }
-    });
-  }, []);
-
   const activePillar = PHILOSOPHY_PILLARS[activePillarIndex] || PHILOSOPHY_PILLARS[0];
 
   return (
@@ -59,7 +49,7 @@ export function PhilosophySection() {
                   src={pillar.image}
                   alt={`${pillar.title} — ${pillar.subtitle} in T Square design philosophy`}
                   className="w-full h-full object-cover object-center"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </motion.div>

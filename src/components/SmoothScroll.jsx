@@ -7,31 +7,40 @@ export function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
-    });
+    let lenis = null;
+    let animId = null;
+    let cancelled = false;
 
-    lenisRef.current = lenis;
+    const initLenis = () => {
+      if (cancelled) return;
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.5,
+      });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+      lenisRef.current = lenis;
 
-    const animId = requestAnimationFrame(raf);
+      function raf(time) {
+        lenis.raf(time);
+        animId = requestAnimationFrame(raf);
+      }
 
-    // Global helper for smooth scrolling
-    window.__lenis = lenis;
+      animId = requestAnimationFrame(raf);
+      window.__lenis = lenis;
+    };
+
+    const timer = setTimeout(initLenis, 80);
 
     return () => {
-      cancelAnimationFrame(animId);
-      lenis.destroy();
+      cancelled = true;
+      clearTimeout(timer);
+      if (animId) cancelAnimationFrame(animId);
+      if (lenis) lenis.destroy();
       delete window.__lenis;
     };
   }, []);
